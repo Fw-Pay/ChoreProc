@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChoreGuard</title>
+</head>
+<body>
+  <h1>ChoreGuard</h1>
+  <p>API status: <span id="status">checking...</span></p>
+
+  <script>
+    // The page asks the Flask API for data and displays it.
+    fetch("/api/health")
+      .then(r => r.json())
+      .then(data => document.getElementById("status").textContent = data.status)
+      .catch(() => document.getElementById("status").textContent = "API not reachable");
+  </script>
+</body>
+</html>

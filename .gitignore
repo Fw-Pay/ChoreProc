@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local database and secrets (never commit these)
+*.db
+.env
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
