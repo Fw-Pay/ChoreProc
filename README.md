@@ -1,4 +1,4 @@
-# ChoreGuard
+# ChoreProc
 
 A secure, cloud-based chore management web app for households and shared apartments.
 CSCC Cybersecurity capstone project, built in three phases:
