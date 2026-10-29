@@ -16,7 +16,7 @@ backend/            Flask API (Python) and SQLite database
   schema.sql        tables: users, households, memberships, chores
 frontend/           HTML/JavaScript pages that call the API
 docs/diagrams/      architecture, data model, and data-flow diagrams
-ThreatDragonModels/ threat model (created by OWASP Threat Dragon)
+ThreatDragonModels/ threat model with STRIDE
 ```
 
 ## Run it locally
