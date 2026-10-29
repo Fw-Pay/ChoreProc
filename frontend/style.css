@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, Segoe UI, Arial, sans-serif; background: #f4f6f8; color: #1d2733; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+         padding: 14px 20px; background: #1f3864; color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+.who { display: flex; gap: 8px; align-items: center; }
+main { max-width: 760px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 18px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+h2 { margin-top: 0; }
+h3 { margin: 20px 0 8px; font-size: 1rem; }
+form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+input, select, textarea, button { font: inherit; padding: 8px 10px; border: 1px solid #c5ccd6; border-radius: 6px; }
+textarea { width: 100%; min-height: 60px; }
+#chore-form h3 { width: 100%; margin: 0; }
+button { background: #2e75b6; color: #fff; border-color: #2e75b6; cursor: pointer; }
+button:hover { background: #245d91; }
+.hint { color: #6b7785; font-size: .85rem; }
+.message { max-width: 760px; margin: 12px auto 0; padding: 10px 14px; border-radius: 6px; }
+.message.error { background: #fde8e8; color: #9b1c1c; }
+.message.ok { background: #e6f4ea; color: #1e6b34; }
+.pick-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-list button { background: #fff; color: #1f3864; }
+.pick-list button.active { background: #1f3864; color: #fff; }
+.day-tabs { display: flex; gap: 6px; }
+.day-tabs button { background: #fff; color: #1f3864; }
+.day-tabs button.active { background: #1f3864; color: #fff; }
+.summary { font-weight: 600; }
+.chores { list-style: none; padding: 0; }
+.chores li { border: 1px solid #e1e6ec; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;
+             display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.chores li.done { opacity: .6; }
+.chores li.done .title { text-decoration: line-through; }
+.chores .title { font-weight: 600; }
+.chores .meta, .chores .instructions { font-size: .9rem; color: #4a5664; margin-top: 4px; white-space: pre-wrap; }
+.badge { font-size: .75rem; padding: 2px 8px; border-radius: 10px; background: #e7edf5; color: #1f3864; margin-left: 6px; }

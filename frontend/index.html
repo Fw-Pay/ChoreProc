@@ -3,18 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChoreGuard</title>
+  <title>ChoreProc</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>ChoreGuard</h1>
-  <p>API status: <span id="status">checking...</span></p>
+  <header>
+    <h1>ChoreProc</h1>
+    <div class="who">
+      <label for="user-select">Acting as</label>
+      <select id="user-select"><option value="">Choose a user…</option></select>
+    </div>
+  </header>
 
-  <script>
-    // The page asks the Flask API for data and displays it.
-    fetch("/api/health")
-      .then(r => r.json())
-      .then(data => document.getElementById("status").textContent = data.status)
-      .catch(() => document.getElementById("status").textContent = "API not reachable");
-  </script>
+  <p id="message" class="message" hidden></p>
+
+  <main>
+    <!-- Account -->
+    <section id="signup" class="card">
+      <h2>Create an account</h2>
+      <form id="signup-form">
+        <input name="name" placeholder="Name" maxlength="50" required>
+        <input name="email" type="email" placeholder="Email" maxlength="100" required>
+        <button>Create account</button>
+      </form>
+      <p class="hint">Phase 1 prototype: there is no password yet. Login with MFA is added in Phase 2.</p>
+    </section>
+
+    <!-- Households -->
+    <section id="households" class="card" hidden>
+      <h2>Your homes</h2>
+      <ul id="household-list" class="pick-list"></ul>
+      <form id="household-form">
+        <input name="name" placeholder="New home name" maxlength="60" required>
+        <select name="type">
+          <option value="house">House</option>
+          <option value="apartment">Shared apartment</option>
+        </select>
+        <button>Create home</button>
+      </form>
+    </section>
+
+    <!-- Selected household -->
+    <section id="household" class="card" hidden>
+      <h2 id="household-title"></h2>
+
+      <div class="day-tabs">
+        <button type="button" data-day="0" class="active">Today</button>
+        <button type="button" data-day="1">Tomorrow</button>
+      </div>
+      <p id="chore-summary" class="summary"></p>
+      <ul id="chore-list" class="chores"></ul>
+
+      <form id="chore-form" class="owner-only">
+        <h3>Add a chore</h3>
+        <input name="title" placeholder="Chore" maxlength="80" required>
+        <textarea name="instructions" placeholder="Detailed instructions (optional)" maxlength="1000"></textarea>
+        <select name="assigned_to" id="assign-select"></select>
+        <input name="due_date" type="date" required>
+        <button>Add chore</button>
+      </form>
+
+      <h3>Members</h3>
+      <ul id="member-list"></ul>
+      <form id="member-form" class="owner-only">
+        <input name="email" type="email" placeholder="Member's email" maxlength="100" required>
+        <select name="role">
+          <option value="member">Member</option>
+          <option value="owner">Owner</option>
+        </select>
+        <button>Add member</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
