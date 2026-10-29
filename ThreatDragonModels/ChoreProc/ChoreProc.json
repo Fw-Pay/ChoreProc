@@ -47,30 +47,6 @@
           },
           {
             "position": {
-              "x": 190,
-              "y": 10
-            },
-            "size": {
-              "width": 190,
-              "height": 60
-            },
-            "attrs": {
-              "text": {
-                "text": "A new blank model template"
-              }
-            },
-            "visible": true,
-            "shape": "td-text-block",
-            "zIndex": 1,
-            "id": "f3ba6ded-7614-456e-b6b8-76d9f227e9de",
-            "data": {
-              "type": "tm.Text",
-              "name": "A new blank model template",
-              "hasOpenThreats": false
-            }
-          },
-          {
-            "position": {
               "x": 500,
               "y": -495
             },
@@ -90,6 +66,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 2,
             "ports": {
               "groups": {
                 "top": {
@@ -173,7 +150,6 @@
               ]
             },
             "id": "e1115ce8-47d8-4a2a-b55c-23b1c7dbbf5e",
-            "zIndex": 2,
             "data": {
               "type": "tm.Process",
               "name": "Web Frontend",
@@ -213,6 +189,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -296,7 +273,6 @@
               ]
             },
             "id": "aa60f3a2-2559-4f6a-bf30-8f8e7ae9da89",
-            "zIndex": 3,
             "data": {
               "type": "tm.Store",
               "name": "Database",
@@ -334,6 +310,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 4,
             "ports": {
               "groups": {
                 "top": {
@@ -417,7 +394,6 @@
               ]
             },
             "id": "0755a535-50a7-4c4a-b615-b4de079306f3",
-            "zIndex": 4,
             "data": {
               "type": "tm.Actor",
               "name": "Owner/Member",
@@ -451,6 +427,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 5,
             "ports": {
               "groups": {
                 "top": {
@@ -534,7 +511,6 @@
               ]
             },
             "id": "bf0acd0b-83dc-4936-8a6b-981ea126181c",
-            "zIndex": 5,
             "data": {
               "type": "tm.Process",
               "name": "API",
