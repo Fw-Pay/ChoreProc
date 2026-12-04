@@ -10,23 +10,19 @@
   <header>
     <h1>ChoreProc</h1>
     <div class="who">
-      <label for="user-select">Acting as</label>
-      <select id="user-select"><option value="">Choose a user…</option></select>
+      <span id="user-name"></span>
+      <button type="button" id="login-btn">Log in / Sign up</button>
+      <button type="button" id="logout-btn" hidden>Log out</button>
     </div>
   </header>
 
   <p id="message" class="message" hidden></p>
 
   <main>
-    <!-- Account -->
-    <section id="signup" class="card">
-      <h2>Create an account</h2>
-      <form id="signup-form">
-        <input name="name" placeholder="Name" maxlength="50" required>
-        <input name="email" type="email" placeholder="Email" maxlength="100" required>
-        <button>Create account</button>
-      </form>
-      <p class="hint">Phase 1 prototype: there is no password yet. Login with MFA is added in Phase 2.</p>
+    <section id="welcome" class="card">
+      <h2>Welcome to ChoreProc</h2>
+      <p>Log in to see your homes and today's chores. New users can sign up from the login page.
+         Login requires multi-factor authentication with an authenticator app.</p>
     </section>
 
     <!-- Households -->
@@ -66,7 +62,7 @@
       <h3>Members</h3>
       <ul id="member-list"></ul>
       <form id="member-form" class="owner-only">
-        <input name="email" type="email" placeholder="Member's email" maxlength="100" required>
+        <input name="email" type="email" placeholder="Member's email (they must sign up first)" maxlength="100" required>
         <select name="role">
           <option value="member">Member</option>
           <option value="owner">Owner</option>
@@ -76,6 +72,8 @@
     </section>
   </main>
 
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

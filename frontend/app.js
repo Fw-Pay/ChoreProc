@@ -1,23 +1,27 @@
-// ChoreProc frontend: calls the Flask API and displays the results.
+// ChoreProc frontend: calls the API Gateway endpoints and displays the results.
 // Security note (threat T04): data from the API is always shown with textContent,
-// never innerHTML, so a chore title containing <script> is displayed as text, not run.
+// never innerHTML, so a chore title containing a script is displayed as text, not run.
 
+const API_URL = window.CHOREPROC_CONFIG.apiUrl.replace(/\/$/, "");
 const state = { userId: "", households: [], current: null, dayOffset: 0, members: [] };
 const $ = (id) => document.getElementById(id);
 
 // ---------- API helper ----------
 async function api(path, options = {}) {
-  const res = await fetch("/api" + path, {
+  const token = auth.idToken();
+  if (!token) { auth.login(); throw new Error("Please log in"); }
+  const res = await fetch(API_URL + path, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      "X-User-Id": state.userId,          // Phase 2 replaces this with a Cognito login token
+      Authorization: `Bearer ${token}`,     // API Gateway rejects any request without a valid token
       ...(options.headers || {}),
     },
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
+  if (res.status === 401) { auth.login(); throw new Error("Your session expired. Please log in again."); }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Something went wrong");
+  if (!res.ok) throw new Error(data.error || data.message || "Something went wrong");
   return data;
 }
 
@@ -47,44 +51,15 @@ function formData(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
-// ---------- users ----------
-async function loadUsers(selectId) {
-  const users = await api("/users");
-  const select = $("user-select");
-  select.replaceChildren(new Option("Choose a user…", ""));
-  users.forEach((u) => select.add(new Option(u.name, u.id)));
-  if (selectId) select.value = String(selectId);
-}
-
-$("user-select").addEventListener("change", (e) => {
-  state.userId = e.target.value;
-  state.current = null;
-  $("household").hidden = true;
-  loadHouseholds();
-});
-
-$("signup-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  try {
-    const user = await api("/users", { method: "POST", body: formData(e.target) });
-    e.target.reset();
-    state.userId = String(user.id);
-    await loadUsers(user.id);
-    await loadHouseholds();
-    show(`Welcome, ${user.name}! Create a home or ask an owner to add you.`);
-  } catch (err) { show(err.message, "error"); }
-});
-
 // ---------- households ----------
 async function loadHouseholds() {
-  if (!state.userId) { $("households").hidden = true; return; }
   try {
-    state.households = await api("/my/households");
+    state.households = await api("/households");
   } catch (err) { show(err.message, "error"); return; }
   $("households").hidden = false;
   const list = $("household-list");
   list.replaceChildren();
-  if (state.households.length === 0) list.append(el("li", "You aren't in any homes yet.", "hint"));
+  if (state.households.length === 0) list.append(el("li", "You aren't in any homes yet. Create one, or ask an owner to add you.", "hint"));
   state.households.forEach((h) => {
     const btn = el("button", `${h.name}`);
     btn.type = "button";
@@ -100,8 +75,7 @@ $("household-form").addEventListener("submit", async (e) => {
   try {
     const h = await api("/households", { method: "POST", body: formData(e.target) });
     e.target.reset();
-    await loadHouseholds();
-    openHousehold(h);
+    await openHousehold(h);
     show(`Created ${h.name}. You are its owner.`);
   } catch (err) { show(err.message, "error"); }
 });
@@ -114,9 +88,11 @@ async function openHousehold(h) {
   // the real check must happen in the API (threats T03 and T12, Phase 3).
   document.querySelectorAll(".owner-only").forEach((f) => (f.hidden = h.role !== "owner"));
   $("chore-form").due_date.value = isoDate(state.dayOffset);
-  await loadHouseholds();
-  await loadMembers();
-  await loadChores();
+  try {
+    await loadHouseholds();
+    await loadMembers();
+    await loadChores();
+  } catch (err) { show(err.message, "error"); }
 }
 
 // ---------- members ----------
@@ -148,7 +124,7 @@ $("member-form").addEventListener("submit", async (e) => {
 async function loadChores() {
   const day = isoDate(state.dayOffset);
   const chores = await api(`/households/${state.current.id}/chores?date=${day}`);
-  const mine = chores.filter((c) => String(c.assigned_to) === state.userId);
+  const mine = chores.filter((c) => c.assigned_to === state.userId);
   const left = mine.filter((c) => c.status !== "done").length;
   const label = state.dayOffset === 0 ? "today" : "tomorrow";
   $("chore-summary").textContent =
@@ -164,7 +140,7 @@ async function loadChores() {
     info.append(el("div", c.assigned_name ? `Assigned to ${c.assigned_name}` : "Unassigned", "meta"));
     if (c.instructions) info.append(el("div", c.instructions, "instructions"));
     li.append(info);
-    if (c.status !== "done" && (String(c.assigned_to) === state.userId || state.current.role === "owner")) {
+    if (c.status !== "done" && (c.assigned_to === state.userId || state.current.role === "owner")) {
       const btn = el("button", "Mark done");
       btn.type = "button";
       btn.addEventListener("click", () => markDone(c.id));
@@ -178,7 +154,7 @@ async function loadChores() {
 
 async function markDone(id) {
   try {
-    await api(`/chores/${id}/done`, { method: "POST" });
+    await api(`/households/${state.current.id}/chores/${id}/done`, { method: "POST" });
     await loadChores();
     show("Nice work! Chore marked done.");
   } catch (err) { show(err.message, "error"); }
@@ -187,7 +163,7 @@ async function markDone(id) {
 $("chore-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = formData(e.target);
-  data.assigned_to = data.assigned_to ? Number(data.assigned_to) : null;
+  data.assigned_to = data.assigned_to || null;
   try {
     await api(`/households/${state.current.id}/chores`, { method: "POST", body: data });
     e.target.reset();
@@ -203,7 +179,23 @@ document.querySelectorAll(".day-tabs button").forEach((btn) =>
     btn.classList.add("active");
     state.dayOffset = Number(btn.dataset.day);
     $("chore-form").due_date.value = isoDate(state.dayOffset);
-    loadChores();
+    loadChores().catch((err) => show(err.message, "error"));
   }));
 
-loadUsers().catch(() => show("Can't reach the API. Is the Flask server running?", "error"));
+// ---------- start up ----------
+$("login-btn").addEventListener("click", () => auth.login());
+$("logout-btn").addEventListener("click", () => auth.logout());
+
+(async () => {
+  try {
+    await auth.handleRedirect();
+  } catch (err) { show(err.message, "error"); }
+  const user = auth.user();
+  if (!user) return;                      // not logged in: show the welcome card only
+  state.userId = user.id;
+  $("user-name").textContent = user.name;
+  $("login-btn").hidden = true;
+  $("logout-btn").hidden = false;
+  $("welcome").hidden = true;
+  await loadHouseholds();
+})();
