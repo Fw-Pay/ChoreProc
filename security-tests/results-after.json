@@ -1,0 +1,135 @@
+[
+ {
+  "name": "No login token",
+  "threat": "T09",
+  "expected": "401",
+  "actual": "401 Unauthorized",
+  "result": "PASS"
+ },
+ {
+  "name": "Forged token (random text)",
+  "threat": "T09",
+  "expected": "401",
+  "actual": "401 Unauthorized",
+  "result": "PASS"
+ },
+ {
+  "name": "Tampered token (signature changed)",
+  "threat": "T09",
+  "expected": "401",
+  "actual": "401 Unauthorized",
+  "result": "PASS"
+ },
+ {
+  "name": "Spoofed X-User-Id header (Phase 1 trick) to read B's home",
+  "threat": "T09, T03",
+  "expected": "403",
+  "actual": "403 You don't have access to this household",
+  "result": "PASS"
+ },
+ {
+  "name": "User A reads another household's chores",
+  "threat": "T08",
+  "expected": "403",
+  "actual": "403 You don't have access to this household",
+  "result": "PASS"
+ },
+ {
+  "name": "User A reads another household's members",
+  "threat": "T08",
+  "expected": "403",
+  "actual": "403 You don't have access to this household",
+  "result": "PASS"
+ },
+ {
+  "name": "User A adds a chore to another household",
+  "threat": "T08, T06",
+  "expected": "403",
+  "actual": "403 You don't have access to this household",
+  "result": "PASS"
+ },
+ {
+  "name": "Member B tries owner action: add a chore",
+  "threat": "T12",
+  "expected": "403",
+  "actual": "403 Only an owner of this household can do that",
+  "result": "PASS"
+ },
+ {
+  "name": "Member B tries owner action: add a member as owner",
+  "threat": "T12",
+  "expected": "403",
+  "actual": "403 Only an owner of this household can do that",
+  "result": "PASS"
+ },
+ {
+  "name": "Member B marks the owner's chore done",
+  "threat": "T06",
+  "expected": "403",
+  "actual": "403 Only the assigned member or an owner can mark this chore done",
+  "result": "PASS"
+ },
+ {
+  "name": "Member B marks own chore done (should work)",
+  "threat": "Usability",
+  "expected": "200",
+  "actual": "200 {\"id\": \"5dfeea61-c828-461f-bf61-1bef536b3b4e\", \"status\": \"do",
+  "result": "PASS"
+ },
+ {
+  "name": "Owner A adds a chore (should work)",
+  "threat": "Usability",
+  "expected": "201",
+  "actual": "201 {\"id\": \"bcde22e0-7b11-47e3-b910-ad256a772ee9\"}",
+  "result": "PASS"
+ },
+ {
+  "name": "Invalid household ID in URL",
+  "threat": "T05",
+  "expected": "400",
+  "actual": "400 Invalid householdID",
+  "result": "PASS"
+ },
+ {
+  "name": "Oversized chore title (81 characters)",
+  "threat": "T05",
+  "expected": "400",
+  "actual": "400 'title' must be 80 characters or fewer",
+  "result": "PASS"
+ },
+ {
+  "name": "Malformed JSON body gets a generic error",
+  "threat": "T13",
+  "expected": "400",
+  "actual": "400 Request body must be JSON",
+  "result": "PASS"
+ },
+ {
+  "name": "Script in chore title is stored as plain text",
+  "threat": "T04",
+  "expected": "201",
+  "actual": "201 {\"id\": \"75465770-1d8a-4b66-9b4d-ca10a3262f02\"} (check it shows as text in the browser)",
+  "result": "PASS"
+ },
+ {
+  "name": "Burst of 60 requests is throttled",
+  "threat": "T11",
+  "expected": "429",
+  "actual": "429 8 of 60 got 429",
+  "result": "PASS"
+ },
+ {
+  "name": "Plain HTTP to the site redirects to HTTPS",
+  "threat": "T07",
+  "expected": "301",
+  "actual": "301 <html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<",
+  "result": "PASS"
+ },
+ {
+  "name": "Direct S3 file URL is blocked",
+  "threat": "T15",
+  "expected": "403",
+  "actual": "403 <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDe",
+  "result": "PASS"
+ }
+]
