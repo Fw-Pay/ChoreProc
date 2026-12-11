@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CheckAndAddMemberships",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem"
+      ],
+      "Resource": "arn:aws:dynamodb:us-east-2:ACCOUNT_ID:table/Memberships"
+    },
+    {
+      "Sid": "ListHomeMembers",
+      "Effect": "Allow",
+      "Action": "dynamodb:Query",
+      "Resource": "arn:aws:dynamodb:us-east-2:ACCOUNT_ID:table/Memberships/index/householdId-index"
+    },
+    {
+      "Sid": "ReadHomeName",
+      "Effect": "Allow",
+      "Action": "dynamodb:GetItem",
+      "Resource": "arn:aws:dynamodb:us-east-2:ACCOUNT_ID:table/Households"
+    },
+    {
+      "Sid": "FindUserByEmail",
+      "Effect": "Allow",
+      "Action": "cognito-idp:ListUsers",
+      "Resource": "arn:aws:cognito-idp:us-east-2:ACCOUNT_ID:userpool/USER_POOL_ID"
+    }
+  ]
+}
