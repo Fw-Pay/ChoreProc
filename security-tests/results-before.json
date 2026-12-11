@@ -1,0 +1,135 @@
+[
+ {
+  "name": "No login token",
+  "threat": "T09",
+  "expected": "401",
+  "actual": "401 Unauthorized",
+  "result": "PASS"
+ },
+ {
+  "name": "Forged token (random text)",
+  "threat": "T09",
+  "expected": "401",
+  "actual": "401 Unauthorized",
+  "result": "PASS"
+ },
+ {
+  "name": "Tampered token (signature changed)",
+  "threat": "T09",
+  "expected": "401",
+  "actual": "401 Unauthorized",
+  "result": "PASS"
+ },
+ {
+  "name": "Spoofed X-User-Id header (Phase 1 trick) to read B's home",
+  "threat": "T09, T03",
+  "expected": "403",
+  "actual": "200 0 item(s) returned",
+  "result": "FAIL"
+ },
+ {
+  "name": "User A reads another household's chores",
+  "threat": "T08",
+  "expected": "403",
+  "actual": "200 0 item(s) returned",
+  "result": "FAIL"
+ },
+ {
+  "name": "User A reads another household's members",
+  "threat": "T08",
+  "expected": "403",
+  "actual": "200 1 item(s) returned",
+  "result": "FAIL"
+ },
+ {
+  "name": "User A adds a chore to another household",
+  "threat": "T08, T06",
+  "expected": "403",
+  "actual": "201 {\"id\": \"0ad42f8f-f092-43ad-8d3a-b53fc66366fe\"}",
+  "result": "FAIL"
+ },
+ {
+  "name": "Member B tries owner action: add a chore",
+  "threat": "T12",
+  "expected": "403",
+  "actual": "201 {\"id\": \"9626ba7e-24e6-42b8-957e-1c9a346bedd4\"}",
+  "result": "FAIL"
+ },
+ {
+  "name": "Member B tries owner action: add a member as owner",
+  "threat": "T12",
+  "expected": "403",
+  "actual": "400 Yussuf Yussuf is already in this household",
+  "result": "FAIL"
+ },
+ {
+  "name": "Member B marks the owner's chore done",
+  "threat": "T06",
+  "expected": "403",
+  "actual": "200 {\"id\": \"e676235f-302c-496c-ac5c-baf731cd6201\", \"status\": \"do",
+  "result": "FAIL"
+ },
+ {
+  "name": "Member B marks own chore done (should work)",
+  "threat": "Usability",
+  "expected": "200",
+  "actual": "200 {\"id\": \"47b676d5-3945-48cb-9218-656262c16b69\", \"status\": \"do",
+  "result": "PASS"
+ },
+ {
+  "name": "Owner A adds a chore (should work)",
+  "threat": "Usability",
+  "expected": "201",
+  "actual": "201 {\"id\": \"d4981be0-96ab-46e8-874a-3f7c2d9fe175\"}",
+  "result": "PASS"
+ },
+ {
+  "name": "Invalid household ID in URL",
+  "threat": "T05",
+  "expected": "400",
+  "actual": "200 0 item(s) returned",
+  "result": "FAIL"
+ },
+ {
+  "name": "Oversized chore title (81 characters)",
+  "threat": "T05",
+  "expected": "400",
+  "actual": "400 'title' must be 80 characters or fewer",
+  "result": "PASS"
+ },
+ {
+  "name": "Malformed JSON body gets a generic error",
+  "threat": "T13",
+  "expected": "400",
+  "actual": "400 Request body must be JSON",
+  "result": "PASS"
+ },
+ {
+  "name": "Script in chore title is stored as plain text",
+  "threat": "T04",
+  "expected": "201",
+  "actual": "201 {\"id\": \"2435ef58-644c-4205-bdc6-7f637de5ae65\"} (check it shows as text in the browser)",
+  "result": "PASS"
+ },
+ {
+  "name": "Burst of 60 requests is throttled",
+  "threat": "T11",
+  "expected": "429",
+  "actual": "429 2 of 60 got 429",
+  "result": "PASS"
+ },
+ {
+  "name": "Plain HTTP to the site redirects to HTTPS",
+  "threat": "T07",
+  "expected": "301",
+  "actual": "301 <html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<",
+  "result": "PASS"
+ },
+ {
+  "name": "Direct S3 file URL is blocked",
+  "threat": "T15",
+  "expected": "403",
+  "actual": "403 <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>AccessDe",
+  "result": "PASS"
+ }
+]

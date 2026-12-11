@@ -1,0 +1,8 @@
+{
+  "api_url": "https://YOUR-API-ID.execute-api.us-east-2.amazonaws.com",
+  "token_a": "PASTE USER A's ID TOKEN HERE",
+  "token_b": "PASTE USER B's ID TOKEN HERE",
+  "email_b": "user-b-email@example.com",
+  "site_url": "https://YOUR-DIST.cloudfront.net",
+  "s3_object_url": "https://YOUR-BUCKET.s3.us-east-2.amazonaws.com/index.html"
+}
